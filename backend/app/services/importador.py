@@ -171,12 +171,21 @@ def sugerir_mapeamento(colunas: list[str]) -> dict[str, str | None]:
 
 
 # --------------------------------------------------------------------------- conversões
+def _vazio(v) -> bool:
+    if v is None:
+        return True
+    try:
+        return bool(pd.isna(v))
+    except (TypeError, ValueError):
+        return False
+
+
 def converter_numero(v, decimal: str = "auto") -> float | None:
     """Converte '1.234,56', '1234.56', '(123,45)', 'R$ -10,00', '150,00 D' em float com sinal."""
-    if v is None:
+    if _vazio(v):
         return None
     if isinstance(v, (int, float)) and not isinstance(v, bool):
-        return None if pd.isna(v) else float(v)
+        return float(v)
     t = str(v).strip().upper()
     if t in {"", "-", "NAN", "NONE", "NULL"}:
         return None
@@ -213,10 +222,10 @@ def converter_numero(v, decimal: str = "auto") -> float | None:
 
 
 def converter_data(v, formato: str | None = None) -> date | None:
-    if v is None or (isinstance(v, float) and pd.isna(v)):
+    if _vazio(v):
         return None
     if isinstance(v, pd.Timestamp):
-        return None if pd.isna(v) else v.date()
+        return v.date()
     if isinstance(v, datetime):
         return v.date()
     if isinstance(v, date):
@@ -261,9 +270,9 @@ def aplicar_mapeamento(df: pd.DataFrame, mapeamento: dict, opcoes: OpcoesLeitura
     for pos, (idx, r) in enumerate(df.iterrows()):
         linha = primeira_linha_excel + (int(idx) if isinstance(idx, (int,)) or str(idx).isdigit() else pos)
         desc = r.get(mp["descricao"]) if "descricao" in mp else ""
-        desc = "" if desc is None or (isinstance(desc, float) and pd.isna(desc)) else str(desc).strip()
+        desc = "" if _vazio(desc) else str(desc).strip()
         desc_up = normalizar_texto(desc)
-        bruto = {str(k): (None if (isinstance(v, float) and pd.isna(v)) else str(v)) for k, v in r.items()}
+        bruto = {str(k): (None if _vazio(v) else str(v)) for k, v in r.items()}
         try:
             saldo = converter_numero(r.get(mp["saldo"]), op.decimal) if "saldo" in mp else None
             # linhas de saldo do extrato não são lançamentos
@@ -300,10 +309,10 @@ def aplicar_mapeamento(df: pd.DataFrame, mapeamento: dict, opcoes: OpcoesLeitura
             erros.append({"linha": linha, "erro": str(exc), "dados": bruto})
             continue
         doc = r.get(mp["documento"]) if "documento" in mp else None
-        doc = None if doc is None or (isinstance(doc, float) and pd.isna(doc)) else str(doc).strip()
+        doc = None if _vazio(doc) else str(doc).strip()
         if doc and re.fullmatch(r"\d+\.0", doc):
             doc = doc[:-2]
-        conta = str(r.get(mp["conta"])).strip() if "conta" in mp and r.get(mp["conta"]) is not None else None
+        conta = str(r.get(mp["conta"])).strip() if "conta" in mp and not _vazio(r.get(mp["conta"])) else None
         if saldo is not None:
             ultimo_saldo = saldo
         linhas.append({"linha": linha, "data": data, "descricao": desc, "documento": doc or None,

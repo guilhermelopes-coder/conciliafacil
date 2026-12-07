@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://concilia:concilia@localhost:5432/conciliafacil"
 
     # Segurança
-    jwt_secret: str = "troque-esta-chave-em-producao"
+    jwt_secret: str = "troque-esta-chave-em-producao-use-32-caracteres-ou-mais"
     jwt_algorithm: str = "HS256"
     jwt_expira_minutos: int = 480
 

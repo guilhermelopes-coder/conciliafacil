@@ -54,3 +54,11 @@ def test_hash_diferencia_ocorrencias_repetidas():
     df = pd.DataFrame([{"data": date(2026, 1, 1), "valor": 10.0, "documento": None, "descricao": "X"}] * 2)
     h = hashes_lancamentos(df, 1)
     assert h[0] != h[1] and h == hashes_lancamentos(df, 1)
+
+
+def test_celulas_vazias_nao_viram_texto_nan():
+    csv = "Data;Historico;Documento;Valor\n01/02/2026;Tarifa;;-5,00\n"
+    df = ler_planilha(csv.encode(), "a.csv")
+    res = aplicar_mapeamento(df, sugerir_mapeamento(list(df.columns)))
+    assert res.lancamentos.documento.iloc[0] is None
+    assert "nan" not in str(res.lancamentos.dados_originais.iloc[0]).lower()
