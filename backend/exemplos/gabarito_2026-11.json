@@ -1,0 +1,101 @@
+{
+  "descricao": "Divergências esperadas para os arquivos de exemplo de novembro/2026",
+  "correspondencias_exatas": 11,
+  "divergencias": [
+    {
+      "tipo": "E01",
+      "banco_linhas": [
+        10
+      ],
+      "financeiro_linhas": [
+        10
+      ]
+    },
+    {
+      "tipo": "E02",
+      "banco_linhas": [
+        12
+      ],
+      "financeiro_linhas": []
+    },
+    {
+      "tipo": "E03",
+      "banco_linhas": [],
+      "financeiro_linhas": [
+        17
+      ]
+    },
+    {
+      "tipo": "E04",
+      "banco_linhas": [],
+      "financeiro_linhas": [
+        5,
+        6
+      ]
+    },
+    {
+      "tipo": "E05",
+      "banco_linhas": [
+        14
+      ],
+      "financeiro_linhas": [
+        12
+      ]
+    },
+    {
+      "tipo": "E06",
+      "banco_linhas": [
+        15
+      ],
+      "financeiro_linhas": [
+        14
+      ]
+    },
+    {
+      "tipo": "E07",
+      "banco_linhas": [
+        16
+      ],
+      "financeiro_linhas": [
+        15
+      ]
+    },
+    {
+      "tipo": "E08",
+      "banco_linhas": [
+        18
+      ],
+      "financeiro_linhas": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "tipo": "E09",
+      "banco_linhas": [
+        19
+      ],
+      "financeiro_linhas": []
+    },
+    {
+      "tipo": "E09",
+      "banco_linhas": [
+        20
+      ],
+      "financeiro_linhas": []
+    },
+    {
+      "tipo": "E10",
+      "banco_linhas": [
+        11
+      ],
+      "financeiro_linhas": []
+    },
+    {
+      "tipo": "E10",
+      "banco_linhas": [],
+      "financeiro_linhas": []
+    }
+  ]
+}
